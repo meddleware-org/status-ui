@@ -4,4 +4,4 @@ import { vueApp } from '@meddleware/frontend-config/eslint'
 
 // The fleet's Vue + TypeScript + accessibility + browser-compat config.
 // The app's name appears in a few rule messages.
-export default vueApp({ name: 'status-ui' })
+export default vueApp({ docs: true, name: 'status-ui' })
