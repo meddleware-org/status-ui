@@ -279,7 +279,7 @@ with a byte cap would duplicate a limit the probe's contract should own), so it 
 
 ### F18 — Registry pushes use long-lived tokens
 
-**Severity:** Low   **Disposition:** DEFERRED (maintainer: `OPERATOR_TASKS.md` "Image registry
+**Severity:** Low   **Disposition:** DEFERRED (FU-0009; maintainer: `OPERATOR_TASKS.md` "Image registry
 credentials")
 **Where:** repository secrets `QUAY_TOKEN`, `DOCKERHUB_TOKEN` (set 2026-08-27)
 **Issue:** the publish job holds the registry credentials (a push cannot be keyless), so a runner
@@ -310,7 +310,7 @@ check list and shows names, never URLs. The Secret is SOPS-encrypted (age) and m
 
 ### F20 — Self-hosted mirror image is signed but not scanned or attested
 
-**Severity:** Info   **Disposition:** DEFERRED (maintainer: the private-registry mirror job fails
+**Severity:** Info   **Disposition:** DEFERRED (FU-0009; maintainer: the private-registry mirror job fails
 without `PRIVATE_REGISTRY_*` credentials; `OPERATOR_TASKS.md` "Image registry credentials")
 **Where:** `.github/workflows/docker-publish.yml`, job `mirror-private` (it was `publish-private`, a rebuild; since 2026-10-19 it copies the published image by digest, so the scan, SBOM and provenance of `publish-public` travel with it)
 **Update 2026-10-22:** since 2026-10-19 the job (`mirror-private`) no longer rebuilds: it copies the published quay.io image by digest, with its cosign artifacts, and fails unless the digest and signature match, so the scan, SBOM attestation and provenance of `publish-public` travel with the image. What remains is the credentials (`PRIVATE_REGISTRY_USERNAME`/`_TOKEN`, a maintainer item); the disposition stays DEFERRED until the job has run once for real.
@@ -360,7 +360,7 @@ Scope: the changes since the last substantive entry (2026-10-24, which logged th
 
 ### F24 — The shared parser removes `&` from group and component names
 
-**Severity:** Info   **Disposition:** DEFERRED (fix is in `@meddleware/web-utils`; FU-0073)
+**Severity:** Info   **Disposition:** RESOLVED (2026-12-10: `@meddleware/web-utils` 0.0.4 keeps ampersands and quotes, FU-0073 closed; this repository takes ^0.0.5)
 **Where:** `@meddleware/web-utils` `parseSnapshot` (`sanitizeName`), shown by `src/components/StatusGroup.vue`
 **Issue:** `parseSnapshot` strips `< > & "` from every name "as defence in depth". The page renders names as text (`{{ }}`, proven by `tests/render-escaping.test.ts`), so the stripping adds no protection here, and a name that legitimately contains an ampersand loses it: a group called `Identity & Access` is shown as `Identity  Access` (two spaces; reproduced on 2026-11-07 with web-utils 0.0.3).
 **Impact:** wording only; no status is affected. The group and component names come from the platform's checks configuration, so which names are affected is not known to this repository.

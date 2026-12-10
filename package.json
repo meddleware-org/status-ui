@@ -1,7 +1,7 @@
 {
   "name": "@meddleware/status-ui",
   "private": true,
-  "version": "0.1.35",
+  "version": "0.1.36",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -21,14 +21,14 @@
     "lhci": "npm run build && lhci autorun"
   },
   "dependencies": {
-    "@meddleware/design-tokens": "^0.1.16",
-    "@meddleware/ui": "^0.1.49",
-    "@meddleware/web-utils": "^0.0.5",
+    "@meddleware/design-tokens": "^0.1.17",
+    "@meddleware/ui": "^0.1.50",
+    "@meddleware/web-utils": "^0.0.6",
     "vue": "^3.5.46"
   },
   "devDependencies": {
     "@lhci/cli": "^0.16.1",
-    "@meddleware/frontend-config": "^0.0.19",
+    "@meddleware/frontend-config": "^0.0.20",
     "@playwright/test": "~1.64.1",
     "@types/node": "~26.6.5",
     "@vitejs/plugin-vue": "^6.1.0",
