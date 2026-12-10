@@ -16,12 +16,12 @@ This page lists what the project speaks today, what is planned, what was conside
 - WCAG 2.2 level AA with AAA contrast (W3C), tested on every change
 - No cookie and no browser storage before an action, tested on every change
 - RFC 3339 timestamps
+- /.well-known/security.txt (RFC 9116), answered by the ingress for every public host (D157)
 - A JSON API at /api/status (platform-probe)
 
 ## Planned
 
-- /.well-known/security.txt (RFC 9116), which none of the public hosts serves yet except meddleware.link
-- A sitemap (sitemaps.org protocol) and Open Graph link-preview tags (none are on the landing page, docs or dashboard today)
+- A sitemap (sitemaps.org protocol) and Open Graph link-preview tags (the roadmap site has its Open Graph tags; the landing page, docs and dashboard have none)
 - One source for robots.txt and llms.txt (each repository carries its own copy today: 13 copies)
 - An Atom feed of incidents and status changes
 - An OpenAPI description of /api/status
